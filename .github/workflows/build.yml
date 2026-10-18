@@ -68,8 +68,18 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:e2e
 
+      # Three runs per page (the best one is asserted) against runner noise; analytics requests
+      # are blocked inside Lighthouse so CI never adds page views to GoatCounter.
       - name: Lighthouse CI (mobile; SEO ≥ 95, performance ≥ 90, accessibility ≥ 95)
         run: npx lhci autorun
+
+      - name: Keep Lighthouse reports of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          retention-days: 7
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
