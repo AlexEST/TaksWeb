@@ -1,0 +1,6 @@
+---
+// The bolt glyph from bolt.svg (assets repo), the only custom glyph (Paber §8).
+interface Props { label?: string; class?: string }
+const { label, class: className } = Astro.props;
+---
+<svg class={className} viewBox="85 70 342 400" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false"><polygon points="99,299 299,85 256,242 413,242 213,455 256,299" /></svg>

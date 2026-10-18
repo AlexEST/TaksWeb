@@ -1,0 +1,87 @@
+# Daily build (spec §3): catalogue → price archive → tests → build → deploy to GitHub Pages.
+# Any failing step stops the run before deploy, so the previous site stays live.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 4 * * *' # after the taks-catalog job
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: 1. Copy the catalogue from AlexEST/taks-catalog
+        run: npm run catalog
+
+      - name: 2. Top up the Elering price archive
+        run: npm run prices
+
+      - name: Demo profiles for the last 12 closed months
+        run: npm run demo
+
+      - name: Commit new archive and data files
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "taks-web-bot"
+          git config user.email "taks-web-bot@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "data: catalogue and prices $(date -u +%F)"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
+
+      - name: 3. Type check, unit and golden tests
+        run: |
+          npm run check
+          npm test
+
+      - name: 4. Build
+        run: npm run build
+
+      - name: End-to-end tests against the built site
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: Lighthouse CI (mobile; SEO ≥ 95, performance ≥ 90, accessibility ≥ 95)
+        run: npx lhci autorun
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

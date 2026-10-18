@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { LOCALES, HOME_PATH } from '../config';
+import { stringsFor } from '../i18n';
+
+const s = stringsFor('et');
+---
+<Base locale="et" page="notFound" title={s.notFound.title} description={s.meta.description}>
+  <section class="card">
+    <h1 class="h1">{s.notFound.h1}</h1>
+    <ul>
+      {LOCALES.map((l) => <li lang={l}><a href={HOME_PATH[l]}>{stringsFor(l).notFound.back}</a></li>)}
+    </ul>
+  </section>
+</Base>

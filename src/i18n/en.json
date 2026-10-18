@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "title": "Electricity package comparison on your own data · Taks",
+    "description": "Which Estonian electricity package would have been cheapest for you? Upload your e-elering CSV: read on your device, free, no account.",
+    "ogAlt": "Taks lightning bolt logo"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "logo": "Taks logo",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "langName": "English",
+    "langSuggest": "This page is also available in English.",
+    "langSuggestOpen": "Open in English",
+    "dismiss": "Dismiss",
+    "close": "Close",
+    "perMonth": "/mo",
+    "kwh": "kWh",
+    "centsPerKwh": "c/kWh"
+  },
+  "landing": {
+    "h1": "Which electricity package would have been cheapest for your consumption?",
+    "lead": "Taks takes your own hourly consumption from e-elering and prices it on every package on the Estonian market over the last 12 months. Not an average household — yours.",
+    "privacy": "The file is read on this device and never sent anywhere.",
+    "choose": "Choose file",
+    "drop": "or drop the CSV file here",
+    "limit": "Hourly CSV export from e.elering.ee, up to 20 MB",
+    "demo": "Try an example profile",
+    "demoApartment": "Apartment, about {kwh} kWh a year",
+    "demoHouse": "House with electric heating, about {kwh} kWh a year",
+    "demoHint": "Synthetic example data, clearly labelled in the results.",
+    "noscript": "The comparison needs JavaScript. Your file is still processed only on this device."
+  },
+  "guide": {
+    "title": "How to get the file",
+    "step1": "Log in to e.elering.ee.",
+    "step2": "Open the section «Energia mõõteandmed».",
+    "step3": "Choose up to the last 12 months and the hourly step «Tund».",
+    "step4": "Download the data as a CSV file and choose it above.",
+    "screenshot": "Screenshot of step {n} will be added here"
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "What exactly is compared?",
+        "a": "Every package in the Taks catalogue from Alexela, Elektrum, Elenger, Enefit and Viru Elektrivõrgud — fixed, day/night, spot (exchange price), mixed and seasonal. Each one is priced on your own consumption, hour by hour (or quarter by quarter), at the price each package publishes today, with VAT of the month in force."
+      },
+      {
+        "q": "Why are network fees not included?",
+        "a": "The network fee, electricity excise and renewable energy charge are the same whichever seller you choose, so they do not change which package wins. Taks compares only the energy part of the bill — that is why the totals are smaller than your invoice, while the differences between packages are what would really change."
+      },
+      {
+        "q": "How often are prices updated?",
+        "a": "Every night. The package catalogue is read from the sellers' public price lists, and exchange prices come from Elering for the Estonian price area. Each row shows the date its price was read and a link to the source."
+      },
+      {
+        "q": "Is my file uploaded anywhere?",
+        "a": "No. The file is read in your browser and stays in its memory until you close or reload the page. The page itself blocks every request that could carry it elsewhere. Only anonymous counters are sent — see the privacy page."
+      },
+      {
+        "q": "Fixed price or exchange price — which is better?",
+        "a": "It depends on when you use electricity. A spot package pays off when much of the consumption falls on cheap hours; a fixed price protects against expensive winters. The comparison answers it for your own past consumption, not for an average household."
+      },
+      {
+        "q": "Who made this and why is it free?",
+        "a": "Taks is an independent project made in Estonia. The web comparison is free and has no sellers' affiliate links. The Android app adds what a web page cannot do: watching your contract over time."
+      }
+    ]
+  },
+  "import": {
+    "reading": "Reading the file…",
+    "title": "File check",
+    "period": "Period",
+    "consumption": "Consumption",
+    "interval": "Data interval",
+    "intervalValue": "{n} min",
+    "coverage": "Coverage",
+    "excluded": "{month} is incomplete in the file and is not compared.",
+    "partialDays": "The file covers less than one full month, so whole days are compared and the monthly fee is counted per day.",
+    "gaps": "Gaps in data: {n}",
+    "noInterpolation": "Gaps are not filled with invented numbers — they are simply shown.",
+    "show": "Show the comparison",
+    "another": "Choose another file"
+  },
+  "error": {
+    "title": "The file could not be compared",
+    "not_csv": "This is not a CSV file. Download the consumption from e.elering.ee as CSV, not as a spreadsheet.",
+    "no_consumption_column": "The file has no consumption column. Choose the consumption export from e.elering.ee.",
+    "unknown_header": "The header of this file is not one Taks knows. If it is an e-elering export, send only its header line — the line with the column names — so the parser can learn the format.",
+    "unknownHeaderAction": "Send the header line by e-mail",
+    "unknownHeaderNote": "Nothing is sent automatically: your mail app opens and you paste the line yourself.",
+    "empty": "No consumption rows were found in the file.",
+    "weekly": "This is a weekly export. An hourly one is needed: choose the step «Tund» on e-elering and download the file again.",
+    "monthly": "This is a monthly export. An hourly one is needed: choose the step «Tund» on e-elering and download the file again.",
+    "too_large": "The file is larger than 20 MB. An hourly export for 12 months is well under 1 MB — choose a shorter period.",
+    "too_short": "The file does not contain one whole day of consumption.",
+    "too_old": "The file ends before the price archive starts ({month}). Download the last 12 months.",
+    "prices_unavailable": "Price data could not be loaded. Reload the page and try again.",
+    "generic": "Something went wrong while reading the file. Reload the page and try again."
+  },
+  "results": {
+    "demoLabel": "Example profile — not your consumption",
+    "question": "What would the last {months} have cost on each package at today's published prices? This is not a forecast.",
+    "cheapest": "Cheapest over {period}",
+    "total": "{amount} for the period",
+    "perMonthAvg": "{amount} a month on average",
+    "saving": "On your current package you would have paid {amount} more — {perMonth} a month.",
+    "youAreCheapest": "Your current package is the cheapest of {n}.",
+    "rank": "Your current package ranks {rank} of {n}.",
+    "savingNegligible": "Switching would gain less than 1% — one price-list change could wipe that out. Not worth changing the contract for.",
+    "leadNegligible": "The first two packages differ by less than 1% — a difference that small decides nothing. Look at the contract length and termination terms instead.",
+    "coverageWarning": "Data covers only {percent} of the period — the figures are approximate.",
+    "startOver": "Start over",
+    "computedFor": "{kwh} kWh, {months}"
+  },
+  "current": {
+    "title": "Your current package",
+    "hint": "Optional. The difference is then counted against it.",
+    "none": "Not set",
+    "manual": "Other — enter manually",
+    "manualName": "Your package",
+    "type": "Type",
+    "rate": "Price, c/kWh",
+    "margin": "Margin, c/kWh",
+    "dayRate": "Day price, c/kWh",
+    "nightRate": "Night price, c/kWh",
+    "fee": "Monthly fee, €",
+    "exclVat": "Enter prices without VAT, exactly as in the contract.",
+    "apply": "Compare",
+    "errNumber": "A number field is not a number. Use a comma or a dot as the decimal separator.",
+    "errRate": "The price must be greater than zero. Zero is an empty field, not free electricity.",
+    "errFee": "The monthly fee cannot be negative."
+  },
+  "ranking": {
+    "title": "All packages, cheapest first",
+    "filterType": "Type",
+    "allTypes": "All types",
+    "filterContract": "Contract length",
+    "anyLength": "Any length",
+    "upTo": "Up to {months}",
+    "colTotal": "Total",
+    "colPerMonth": "Per month",
+    "vsCheapest": "vs cheapest",
+    "vsCurrent": "vs current",
+    "contract": "Contract",
+    "noTerm": "no fixed term",
+    "source": "Source",
+    "priceDate": "price as of {date}",
+    "stale": "price as of {date} — the seller's page could not be read since",
+    "badgeCurrent": "Current",
+    "badgeCheapest": "Cheapest",
+    "empty": "No package matches the filters.",
+    "shown": "{shown} of {total} packages shown",
+    "barsSummary": "Bar chart of totals: cheapest {cheapest} at {min}, most expensive {priciest} at {max}.",
+    "notCompared": "Not compared",
+    "unknown_type": "package type not supported yet",
+    "incomplete": "price data incomplete in the catalogue"
+  },
+  "types": {
+    "fixed": "Fixed",
+    "day_night": "Day/night",
+    "spot": "Spot",
+    "mixed": "Mixed",
+    "seasonal": "Seasonal",
+    "unknown": "Other"
+  },
+  "breakdown": {
+    "title": "Month by month",
+    "subtitle": "The three cheapest packages and your current one.",
+    "month": "Month",
+    "summary": "Monthly cost of {count} packages; the most expensive month is {month} at {value} on {name}.",
+    "noData": "no data"
+  },
+  "info": {
+    "label": "About these numbers",
+    "energyOnly": "Energy component only: the network fee, excise and renewable energy charge are the same for every seller and do not affect which package wins.",
+    "vat": "VAT included at the rate of each month.",
+    "priceDate": "Prices as of the catalogue date {date}.",
+    "notForecast": "The past is not a forecast.",
+    "verify": "Verify the price with the seller before signing."
+  },
+  "catalog": {
+    "date": "Catalogue {date}",
+    "outdated": "catalogue outdated"
+  },
+  "cta": {
+    "title": "Taks can watch this for you",
+    "body": "A notification when your fixed price stops paying off, and before your contract ends.",
+    "f1": "Alert when a fixed price stops paying off",
+    "f2": "Reminders 30 and 7 days before the contract ends",
+    "f3": "Today's and tomorrow's prices, widgets",
+    "button": "Get Taks on Google Play",
+    "qr": "Scan with your phone to open Taks on Google Play.",
+    "ios": "Taks is Android only for now."
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "about": "Taks · free, no account, made in Estonia",
+    "android": "Android app"
+  },
+  "months": {
+    "one": "{n} month",
+    "other": "{n} months"
+  },
+  "privacy": {
+    "title": "Privacy · Taks",
+    "description": "What the Taks web page counts and what it never sends.",
+    "h1": "Privacy",
+    "p1": "Your consumption file is read only in your browser. It is never uploaded, never stored in browser storage and disappears from memory when you reload or close the page.",
+    "p2": "The page enforces this with its Content Security Policy: the browser itself blocks requests to any host other than this site and the analytics counter below.",
+    "p3": "No cookies are used. Browser storage keeps only your chosen theme and language.",
+    "countedTitle": "What is counted",
+    "countedIntro": "Anonymous event counts go to GoatCounter. They never contain the file, kWh, euro amounts or which packages you chose.",
+    "events": [
+      ["Page view", "the page address"],
+      ["A real file was compared", "data interval 60 or 15 min; period 1–3, 4–6 or 7–12 months"],
+      ["A file could not be read", "which of the four error kinds"],
+      ["An example profile was shown", "apartment or house"],
+      ["A current package was set", "nothing else"],
+      ["The Google Play button was tapped", "the page language"],
+      ["The QR code was shown", "the page language"]
+    ],
+    "eventCol": "Event",
+    "extraCol": "What else is recorded",
+    "back": "Back to the comparison"
+  },
+  "notFound": {
+    "title": "Page not found · Taks",
+    "h1": "Page not found",
+    "back": "To the comparison"
+  }
+}

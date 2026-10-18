@@ -1,0 +1,45 @@
+{
+  "name": "taks-web",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Taks Web — which Estonian electricity package would have been cheapest for your own consumption",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "catalog": "tsx scripts/fetch-catalog.ts",
+    "prices": "tsx scripts/fetch-prices.ts",
+    "demo": "tsx scripts/build-demo.ts",
+    "og": "node scripts/build-og.mjs",
+    "golden:sync": "node scripts/sync-golden.mjs",
+    "rank": "tsx scripts/rank-cli.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "astro": "5.18.2",
+    "big.js": "6.2.2",
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.15.1",
+    "@playwright/test": "1.64.1",
+    "@types/big.js": "6.2.2",
+    "@types/node": "22.20.5",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

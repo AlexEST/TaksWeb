@@ -1,0 +1,123 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Bolt from '../components/Bolt.astro';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import type { Locale } from '../config';
+import { GOATCOUNTER_ORIGIN, HOME_PATH, LANG_TAG, LOCALES, OG_LOCALE, PRIVACY_PATH, SITE_URL } from '../config';
+import { stringsFor } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  page: 'home' | 'privacy' | 'notFound';
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, page, title, description, jsonLd } = Astro.props;
+const s = stringsFor(locale);
+const pathFor = (l: Locale) => (page === 'privacy' ? PRIVACY_PATH[l] : HOME_PATH[l]);
+const canonical = new URL(pathFor(locale), SITE_URL).href;
+const indexable = page !== 'notFound';
+
+// The privacy promise enforced by the browser (spec §9, §11.2): only this site and the analytics
+// host can be reached. GitHub Pages cannot send headers, hence the meta tag.
+const gc = GOATCOUNTER_ORIGIN ? ` ${GOATCOUNTER_ORIGIN}` : '';
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  `connect-src 'self'${gc}`,
+  `img-src 'self' data:${gc}`,
+  "font-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join('; ');
+const isProd = import.meta.env.PROD;
+---
+<!doctype html>
+<html lang={LANG_TAG[locale]} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    {isProd && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {indexable && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathFor(l), SITE_URL).href} />)}
+    {indexable && <link rel="alternate" hreflang="x-default" href={new URL(pathFor('et'), SITE_URL).href} />}
+    <meta name="theme-color" content="#F6F2E9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Taks" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    <meta property="og:image" content={new URL('/og.png', SITE_URL).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={s.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline src="/theme-init.js"></script>
+  </head>
+  <body data-state="landing">
+    <a class="skip" href="#main">{s.common.skip}</a>
+    <div class="lang-suggest" id="lang-suggest" hidden>
+      <div class="wrap">
+        <span id="lang-suggest-text"></span>
+        <span>
+          <a id="lang-suggest-link" href="/"></a>
+          <button type="button" class="link-button" id="lang-suggest-dismiss" aria-label={s.common.dismiss}>×</button>
+        </span>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href={HOME_PATH[locale]}>
+          <Bolt label={s.common.logo} />
+          <span>Taks</span>
+        </a>
+        <div class="header-tools">
+          <nav class="segmented" aria-label={s.common.language}>
+            {LOCALES.map((l) => (
+              <a href={pathFor(l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} data-lang-link={l}
+                title={stringsFor(l).common.langName}>{l.toUpperCase()}</a>
+            ))}
+          </nav>
+          <div class="segmented js-pending" role="group" aria-label={s.common.theme} id="theme-toggle">
+            <button type="button" data-theme-choice="system" aria-pressed="false">{s.common.themeSystem}</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">{s.common.themeLight}</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">{s.common.themeDark}</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>{s.footer.about}</span>
+        <nav><a href={PRIVACY_PATH[locale]}>{s.footer.privacy}</a></nav>
+      </div>
+    </footer>
+    <template id="lang-suggestions">
+      {LOCALES.map((l) => (
+        <span data-lang={l} data-href={pathFor(l)} data-text={stringsFor(l).common.langSuggest} data-open={stringsFor(l).common.langSuggestOpen}></span>
+      ))}
+    </template>
+    <script>
+      import '../app/chrome';
+    </script>
+  </body>
+</html>

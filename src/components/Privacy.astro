@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../config';
+import { HOME_PATH } from '../config';
+import { stringsFor } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = stringsFor(locale);
+---
+<Base locale={locale} page="privacy" title={s.privacy.title} description={s.privacy.description}>
+  <section class="card prose" aria-labelledby="h1">
+    <h1 class="h1" id="h1">{s.privacy.h1}</h1>
+    <p>{s.privacy.p1}</p>
+    <p>{s.privacy.p2}</p>
+    <p>{s.privacy.p3}</p>
+  </section>
+  <section class="card" aria-labelledby="counted">
+    <h2 class="h2" id="counted">{s.privacy.countedTitle}</h2>
+    <p>{s.privacy.countedIntro}</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">{s.privacy.eventCol}</th><th scope="col">{s.privacy.extraCol}</th></tr></thead>
+        <tbody>
+          {s.privacy.events.map(([event, extra]) => (
+            <tr><td>{event}</td><td class="wrap-cell">{extra}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p><a href={HOME_PATH[locale]}>{s.privacy.back}</a></p>
+</Base>

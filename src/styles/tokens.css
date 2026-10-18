@@ -1,0 +1,60 @@
+/*
+ * Paber v1.0 colour tokens (design spec §2). The only file with raw hex values (spec §10).
+ *
+ * Three values deviate from the §2 table exactly as in the Android app (ui/theme/Color.kt), for
+ * the same reason — §2 itself requires WCAG AA on every text/background pair, and tests/contrast
+ * checks it:
+ *   light textMuted #8B857A → #6D6860   (3.00:1 on surfaceDim → 4.52:1)
+ *   dark  textMuted #8F887B → #948D81   (4.22:1 on surfaceDim → 4.51:1)
+ *   light accent    #E8590C → #C94D0A   (white text 3.58:1 → 4.62:1)
+ * barData is the Android token for bars that carry data (WCAG 1.4.11, 3:1 against the surface).
+ */
+:root {
+  color-scheme: light;
+  --background: #F6F2E9;
+  --surface: #FFFFFF;
+  --surface-dim: #EDE8DC;
+  --text-primary: #1B1D21;
+  --text-muted: #6D6860;
+  --accent: #C94D0A;
+  --on-accent: #FFFFFF;
+  --bar-muted: #DED8CA;
+  --bar-data: #948A73;
+  --outline: #D6D0C2;
+  --segment-active: #FFFFFF;
+  /* The QR code stays dark-on-light in both themes: scanners need it. */
+  --qr-dark: #1B1D21;
+  --qr-light: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #171512;
+    --surface: #211E19;
+    --surface-dim: #2B2721;
+    --text-primary: #F0EBE1;
+    --text-muted: #948D81;
+    --accent: #FF7033;
+    --on-accent: #171512;
+    --bar-muted: #3B362E;
+    --bar-data: #766E5F;
+    --outline: #38332B;
+    --segment-active: #3B362E;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #171512;
+  --surface: #211E19;
+  --surface-dim: #2B2721;
+  --text-primary: #F0EBE1;
+  --text-muted: #948D81;
+  --accent: #FF7033;
+  --on-accent: #171512;
+  --bar-muted: #3B362E;
+  --bar-data: #766E5F;
+  --outline: #38332B;
+  --segment-active: #3B362E;
+}

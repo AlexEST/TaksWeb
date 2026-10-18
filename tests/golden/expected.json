@@ -1,0 +1,214 @@
+{
+  "_comment": "Сгенерировано tools/golden/build_golden.py — независимая реализация ТЗ §6.",
+  "period_start": "2025-09-15",
+  "period_end_exclusive": "2025-11-15",
+  "coverage_percent": "100.0000",
+  "total_covered_kwh": "644.545600000000",
+  "total_uncovered_kwh": "0",
+  "packages": [
+    {
+      "id": "spot-margin",
+      "name": "Spot +0.80",
+      "months": [
+        {
+          "month": "2025-09",
+          "energy_ex_vat_cents": "1436.2176380",
+          "energy_incl_vat_cents": "1780.909871120",
+          "fee_ex_vat_cents": "106.133333333267",
+          "fee_incl_vat_cents": "131.60533333325108",
+          "kwh": "154.9118"
+        },
+        {
+          "month": "2025-10",
+          "energy_ex_vat_cents": "3782.649151775000000",
+          "energy_incl_vat_cents": "4690.48494820100000000",
+          "fee_ex_vat_cents": "199.000000000000",
+          "fee_incl_vat_cents": "246.76000000000000",
+          "kwh": "328.821300000000"
+        },
+        {
+          "month": "2025-11",
+          "energy_ex_vat_cents": "1553.944325025000000",
+          "energy_incl_vat_cents": "1926.89096303100000000",
+          "fee_ex_vat_cents": "92.866666666733",
+          "fee_incl_vat_cents": "115.15466666674892",
+          "kwh": "160.812500000000"
+        }
+      ],
+      "total_ex_vat_cents": "7171",
+      "total_incl_vat_cents": "8892",
+      "total_ex_vat_euros": "71.71",
+      "total_incl_vat_euros": "88.92"
+    },
+    {
+      "id": "spot-bare",
+      "name": "Spot bare",
+      "months": [
+        {
+          "month": "2025-09",
+          "energy_ex_vat_cents": "1312.2881980",
+          "energy_incl_vat_cents": "1627.237365520",
+          "fee_ex_vat_cents": "0E-12",
+          "fee_incl_vat_cents": "0E-14",
+          "kwh": "154.9118"
+        },
+        {
+          "month": "2025-10",
+          "energy_ex_vat_cents": "3519.592111775000000",
+          "energy_incl_vat_cents": "4364.29421860100000000",
+          "fee_ex_vat_cents": "0E-12",
+          "fee_incl_vat_cents": "0E-14",
+          "kwh": "328.821300000000"
+        },
+        {
+          "month": "2025-11",
+          "energy_ex_vat_cents": "1425.294325025000000",
+          "energy_incl_vat_cents": "1767.36496303100000000",
+          "fee_ex_vat_cents": "0E-12",
+          "fee_incl_vat_cents": "0E-14",
+          "kwh": "160.812500000000"
+        }
+      ],
+      "total_ex_vat_cents": "6257",
+      "total_incl_vat_cents": "7759",
+      "total_ex_vat_euros": "62.57",
+      "total_incl_vat_euros": "77.59"
+    },
+    {
+      "id": "fixed",
+      "name": "Fixed 12.50",
+      "months": [
+        {
+          "month": "2025-09",
+          "energy_ex_vat_cents": "1936.397500",
+          "energy_incl_vat_cents": "2401.13290000",
+          "fee_ex_vat_cents": "79.466666666617",
+          "fee_incl_vat_cents": "98.53866666660508",
+          "kwh": "154.9118"
+        },
+        {
+          "month": "2025-10",
+          "energy_ex_vat_cents": "4110.26625000000000",
+          "energy_incl_vat_cents": "5096.7301500000000000",
+          "fee_ex_vat_cents": "149.000000000000",
+          "fee_incl_vat_cents": "184.76000000000000",
+          "kwh": "328.821300000000"
+        },
+        {
+          "month": "2025-11",
+          "energy_ex_vat_cents": "2010.15625000000000",
+          "energy_incl_vat_cents": "2492.5937500000000000",
+          "fee_ex_vat_cents": "69.533333333383",
+          "fee_incl_vat_cents": "86.22133333339492",
+          "kwh": "160.812500000000"
+        }
+      ],
+      "total_ex_vat_cents": "8355",
+      "total_incl_vat_cents": "10360",
+      "total_ex_vat_euros": "83.55",
+      "total_incl_vat_euros": "103.60"
+    },
+    {
+      "id": "daynight",
+      "name": "Day/Night",
+      "months": [
+        {
+          "month": "2025-09",
+          "energy_ex_vat_cents": "1725.771890",
+          "energy_incl_vat_cents": "2139.95714360",
+          "fee_ex_vat_cents": "95.466666666607",
+          "fee_incl_vat_cents": "118.37866666659268",
+          "kwh": "154.9118"
+        },
+        {
+          "month": "2025-10",
+          "energy_ex_vat_cents": "3652.63681000000000",
+          "energy_incl_vat_cents": "4529.2696444000000000",
+          "fee_ex_vat_cents": "179.000000000000",
+          "fee_incl_vat_cents": "221.96000000000000",
+          "kwh": "328.821300000000"
+        },
+        {
+          "month": "2025-11",
+          "energy_ex_vat_cents": "1773.24680000000000",
+          "energy_incl_vat_cents": "2198.8260320000000000",
+          "fee_ex_vat_cents": "83.533333333393",
+          "fee_incl_vat_cents": "103.58133333340732",
+          "kwh": "160.812500000000"
+        }
+      ],
+      "total_ex_vat_cents": "7510",
+      "total_incl_vat_cents": "9312",
+      "total_ex_vat_euros": "75.10",
+      "total_incl_vat_euros": "93.12"
+    },
+    {
+      "id": "mixed",
+      "name": "Mixed 50%",
+      "months": [
+        {
+          "month": "2025-09",
+          "energy_ex_vat_cents": "1726.04244570",
+          "energy_incl_vat_cents": "2140.2926326680",
+          "fee_ex_vat_cents": "82.133333333282",
+          "fee_incl_vat_cents": "101.84533333326968",
+          "kwh": "154.9118"
+        },
+        {
+          "month": "2025-10",
+          "energy_ex_vat_cents": "4030.8003643375000000",
+          "energy_incl_vat_cents": "4998.192451778500000000",
+          "fee_ex_vat_cents": "154.000000000000",
+          "fee_incl_vat_cents": "190.96000000000000",
+          "kwh": "328.821300000000"
+        },
+        {
+          "month": "2025-11",
+          "energy_ex_vat_cents": "1823.2986937625000000",
+          "energy_incl_vat_cents": "2260.890380265500000000",
+          "fee_ex_vat_cents": "71.866666666718",
+          "fee_incl_vat_cents": "89.11466666673032",
+          "kwh": "160.812500000000"
+        }
+      ],
+      "total_ex_vat_cents": "7888",
+      "total_incl_vat_cents": "9781",
+      "total_ex_vat_euros": "78.88",
+      "total_incl_vat_euros": "97.81"
+    },
+    {
+      "id": "seasonal",
+      "name": "Seasonal Apr-Sep",
+      "months": [
+        {
+          "month": "2025-09",
+          "energy_ex_vat_cents": "1451.7088180",
+          "energy_incl_vat_cents": "1800.118934320",
+          "fee_ex_vat_cents": "87.999999999945",
+          "fee_incl_vat_cents": "109.11999999993180",
+          "kwh": "154.9118"
+        },
+        {
+          "month": "2025-10",
+          "energy_ex_vat_cents": "3945.855600000000000",
+          "energy_incl_vat_cents": "4892.86094400000000000",
+          "fee_ex_vat_cents": "165.000000000000",
+          "fee_incl_vat_cents": "204.60000000000000",
+          "kwh": "328.821300000000"
+        },
+        {
+          "month": "2025-11",
+          "energy_ex_vat_cents": "1929.750000000000000",
+          "energy_incl_vat_cents": "2392.89000000000000000",
+          "fee_ex_vat_cents": "77.000000000055",
+          "fee_incl_vat_cents": "95.48000000006820",
+          "kwh": "160.812500000000"
+        }
+      ],
+      "total_ex_vat_cents": "7657",
+      "total_incl_vat_cents": "9495",
+      "total_ex_vat_euros": "76.57",
+      "total_incl_vat_euros": "94.95"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "title": "Elektripaketi võrdlus sinu tarbimisega · Taks",
+    "description": "Milline elektripakett oleks olnud sinu tarbimisele odavaim? Laadi e-eleringi CSV — fail loetakse sinu seadmes, tasuta ja ilma kontota.",
+    "ogAlt": "Taksi välgulogo"
+  },
+  "common": {
+    "skip": "Liigu sisu juurde",
+    "logo": "Taksi logo",
+    "language": "Keel",
+    "theme": "Teema",
+    "themeSystem": "Süsteem",
+    "themeLight": "Hele",
+    "themeDark": "Tume",
+    "langName": "Eesti",
+    "langSuggest": "See leht on olemas ka eesti keeles.",
+    "langSuggestOpen": "Ava eesti keeles",
+    "dismiss": "Sulge",
+    "close": "Sulge",
+    "perMonth": "/kuus",
+    "kwh": "kWh",
+    "centsPerKwh": "s/kWh"
+  },
+  "landing": {
+    "h1": "Milline elektripakett oleks olnud sinu tarbimisele odavaim?",
+    "lead": "Taks võtab sinu tegeliku tunnitarbimise e-eleringist ja arvutab selle läbi iga Eesti turu paketiga viimase 12 kuu hindadega. Mitte keskmine kodu — sinu kodu.",
+    "privacy": "Fail loetakse selles seadmes ja seda ei saadeta kuhugi.",
+    "choose": "Vali fail",
+    "drop": "või lohista CSV-fail siia",
+    "limit": "Tunnipõhine CSV-väljavõte e.elering.ee-st, kuni 20 MB",
+    "demo": "Proovi näidisprofiiliga",
+    "demoApartment": "Korter, umbes {kwh} kWh aastas",
+    "demoHouse": "Elektriküttega maja, umbes {kwh} kWh aastas",
+    "demoHint": "Sünteetilised näidisandmed, tulemustes selgelt märgitud.",
+    "noscript": "Võrdlus vajab JavaScripti. Sinu faili töödeldakse ikkagi ainult selles seadmes."
+  },
+  "guide": {
+    "title": "Kuidas faili saada",
+    "step1": "Logi sisse e.elering.ee-sse.",
+    "step2": "Ava jaotis «Energia mõõteandmed».",
+    "step3": "Vali kuni viimased 12 kuud ja ajasammuks «Tund».",
+    "step4": "Laadi andmed alla CSV-failina ja vali see ülal.",
+    "screenshot": "Siia tuleb sammu {n} ekraanipilt"
+  },
+  "faq": {
+    "title": "Küsimused",
+    "items": [
+      {
+        "q": "Mida täpselt võrreldakse?",
+        "a": "Kõiki Taksi kataloogi pakette Alexelalt, Elektrumilt, Elengerilt, Enefitilt ja Viru Elektrivõrkudelt — fikseeritud, päev/öö, börsihinnaga, sega- ja hooajapakette. Iga paketti arvutatakse sinu enda tarbimisega tund tunni (või veerand veerandi) kaupa, paketi tänase hinnaga ja vastava kuu käibemaksuga."
+      },
+      {
+        "q": "Miks võrgutasu ei arvestata?",
+        "a": "Võrgutasu, elektriaktsiis ja taastuvenergia tasu on ühesugused, ükskõik millise müüja valid, seega ei muuda need võitjat. Taks võrdleb ainult arve energiaosa — seepärast on summad väiksemad kui sinu arvel, aga pakettide vahe on just see, mis arvel tegelikult muutuks."
+      },
+      {
+        "q": "Kui tihti hindu uuendatakse?",
+        "a": "Igal ööl. Paketikataloog loetakse müüjate avalikest hinnakirjadest ja börsihinnad tulevad Eleringist Eesti hinnapiirkonna kohta. Igal real on kuupäev, millal hind loeti, ja link allikale."
+      },
+      {
+        "q": "Kas mu fail laaditakse kuhugi üles?",
+        "a": "Ei. Fail loetakse sinu brauseris ja jääb selle mällu, kuni lehe sulged või uuesti laadid. Leht ise blokeerib iga päringu, mis võiks faili mujale viia. Saadetakse ainult anonüümsed loendurid — vaata privaatsuse lehte."
+      },
+      {
+        "q": "Fikseeritud või börsihind — kumb on parem?",
+        "a": "Oleneb, millal sa elektrit kasutad. Börsipakett tasub end ära, kui suur osa tarbimisest langeb odavatele tundidele; fikseeritud hind kaitseb kallite talvede eest. Võrdlus vastab sellele sinu enda varasema tarbimise põhjal, mitte keskmise kodu järgi."
+      },
+      {
+        "q": "Kes selle tegi ja miks see on tasuta?",
+        "a": "Taks on Eestis tehtud sõltumatu projekt. Veebivõrdlus on tasuta ja ilma müüjate partnerlinkideta. Androidi rakendus lisab selle, mida veebileht teha ei saa: jälgib sinu lepingut aja jooksul."
+      }
+    ]
+  },
+  "import": {
+    "reading": "Loen faili…",
+    "title": "Faili kontroll",
+    "period": "Periood",
+    "consumption": "Tarbimine",
+    "interval": "Andmete samm",
+    "intervalValue": "{n} min",
+    "coverage": "Katvus",
+    "excluded": "{month} on failis poolik ja seda ei võrrelda.",
+    "partialDays": "Fail katab vähem kui ühe täiskuu, seega võrreldakse täispäevi ja kuutasu arvestatakse päevade kaupa.",
+    "gaps": "Andmelünki: {n}",
+    "noInterpolation": "Lünki ei täideta väljamõeldud arvudega — need on lihtsalt näha.",
+    "show": "Näita võrdlust",
+    "another": "Vali teine fail"
+  },
+  "error": {
+    "title": "Faili ei õnnestunud võrrelda",
+    "not_csv": "See ei ole CSV-fail. Laadi tarbimine e.elering.ee-st alla CSV-na, mitte tabelarvutuse failina.",
+    "no_consumption_column": "Failis pole tarbimise veergu. Vali e.elering.ee tarbimise väljavõte.",
+    "unknown_header": "Selle faili päist Taks ei tunne. Kui see on e-eleringi väljavõte, saada ainult selle päiserida — veerunimedega rida —, et parser õpiks vormingut tundma.",
+    "unknownHeaderAction": "Saada päiserida e-kirjaga",
+    "unknownHeaderNote": "Midagi ei saadeta automaatselt: avaneb sinu e-posti rakendus ja rea kleebid sinna ise.",
+    "empty": "Failist ei leitud ühtegi tarbimisrida.",
+    "weekly": "See on nädalane väljavõte. Vaja on tunnipõhist: vali portaalis e-elering ajasammuks «Tund» ja laadi fail uuesti alla.",
+    "monthly": "See on kuine väljavõte. Vaja on tunnipõhist: vali portaalis e-elering ajasammuks «Tund» ja laadi fail uuesti alla.",
+    "too_large": "Fail on suurem kui 20 MB. 12 kuu tunnipõhine väljavõte on tublisti alla 1 MB — vali lühem periood.",
+    "too_short": "Failis pole ühegi täispäeva tarbimist.",
+    "too_old": "Fail lõpeb enne hinnaarhiivi algust ({month}). Laadi alla viimased 12 kuud.",
+    "prices_unavailable": "Hinnaandmeid ei õnnestunud laadida. Laadi leht uuesti ja proovi veel kord.",
+    "generic": "Faili lugemisel läks midagi valesti. Laadi leht uuesti ja proovi veel kord."
+  },
+  "results": {
+    "demoLabel": "Näidisprofiil — mitte sinu tarbimine",
+    "question": "Kui palju oleks viimased {months} maksnud iga paketiga tänaste avaldatud hindadega? See ei ole prognoos.",
+    "cheapest": "Odavaim perioodil {period}",
+    "total": "{amount} perioodi eest",
+    "perMonthAvg": "keskmiselt {amount} kuus",
+    "saving": "Praeguse paketiga oleksid maksnud {amount} rohkem — {perMonth} kuus.",
+    "youAreCheapest": "Sinu praegune pakett on {n} paketist odavaim.",
+    "rank": "Sinu praegune pakett on {rank}. kohal {n} paketist.",
+    "savingNegligible": "Vahetusest võidaksid vähem kui 1% — üks hinnakirja muudatus võib selle ära nullida. Lepingut selle nimel vahetada ei tasu.",
+    "leadNegligible": "Kaks esimest paketti erinevad vähem kui 1% — nii väike vahe ei otsusta midagi. Vaata pigem lepingu tähtaega ja lõpetamise tingimusi.",
+    "coverageWarning": "Andmeid on ainult {percent} perioodist — arvud on ligikaudsed.",
+    "startOver": "Alusta uuesti",
+    "computedFor": "{kwh} kWh, {months}"
+  },
+  "current": {
+    "title": "Sinu praegune pakett",
+    "hint": "Valikuline. Siis arvestatakse vahet selle suhtes.",
+    "none": "Määramata",
+    "manual": "Muu — sisesta käsitsi",
+    "manualName": "Sinu pakett",
+    "type": "Tüüp",
+    "rate": "Hind, s/kWh",
+    "margin": "Marginaal, s/kWh",
+    "dayRate": "Päevane hind, s/kWh",
+    "nightRate": "Öine hind, s/kWh",
+    "fee": "Kuutasu, €",
+    "exclVat": "Sisesta hinnad ilma käibemaksuta — täpselt nii, nagu lepingus.",
+    "apply": "Võrdle",
+    "errNumber": "Numbriväljas pole number. Kümnendkohti eralda koma või punktiga.",
+    "errRate": "Hind peab olema suurem kui null. Null on täitmata väli, mitte tasuta elekter.",
+    "errFee": "Kuutasu ei saa olla negatiivne."
+  },
+  "ranking": {
+    "title": "Kõik paketid, odavaim eespool",
+    "filterType": "Tüüp",
+    "allTypes": "Kõik tüübid",
+    "filterContract": "Lepingu pikkus",
+    "anyLength": "Iga pikkus",
+    "upTo": "Kuni {months}",
+    "colTotal": "Kokku",
+    "colPerMonth": "Kuus",
+    "vsCheapest": "odavaimaga võrreldes",
+    "vsCurrent": "praegusega võrreldes",
+    "contract": "Leping",
+    "noTerm": "tähtajatu",
+    "source": "Allikas",
+    "priceDate": "hind seisuga {date}",
+    "stale": "hind seisuga {date} — müüja lehte pole sellest ajast saanud lugeda",
+    "badgeCurrent": "Praegune",
+    "badgeCheapest": "Odavaim",
+    "empty": "Ükski pakett ei vasta filtritele.",
+    "shown": "Näidatud {shown} paketti {total}-st",
+    "barsSummary": "Summade tulpdiagramm: odavaim {cheapest} — {min}, kalleim {priciest} — {max}.",
+    "notCompared": "Ei võrrelda",
+    "unknown_type": "paketi tüüpi veel ei toetata",
+    "incomplete": "kataloogis on hinnaandmed puudulikud"
+  },
+  "types": {
+    "fixed": "Fikseeritud",
+    "day_night": "Päev/öö",
+    "spot": "Börsihind",
+    "mixed": "Segapakett",
+    "seasonal": "Hooajaline",
+    "unknown": "Muu"
+  },
+  "breakdown": {
+    "title": "Kuude kaupa",
+    "subtitle": "Kolm odavaimat paketti ja sinu praegune.",
+    "month": "Kuu",
+    "summary": "{count} paketi kuukulu; kalleim kuu on {month}, {value} paketiga {name}.",
+    "noData": "andmed puuduvad"
+  },
+  "info": {
+    "label": "Arvude kohta",
+    "energyOnly": "Ainult energiaosa: võrgutasu, aktsiis ja taastuvenergia tasu on kõigil müüjatel ühesugused ega mõjuta, milline pakett võidab.",
+    "vat": "Käibemaks sees, iga kuu kehtiva määraga.",
+    "priceDate": "Hinnad kataloogi seisuga {date}.",
+    "notForecast": "Minevik ei ole prognoos.",
+    "verify": "Kontrolli hinda enne lepingu sõlmimist müüja juures."
+  },
+  "catalog": {
+    "date": "Kataloog {date}",
+    "outdated": "kataloog aegunud"
+  },
+  "cta": {
+    "title": "Taks võib seda sinu eest jälgida",
+    "body": "Teavitus, kui fikseeritud hind enam ära ei tasu, ja enne lepingu lõppu.",
+    "f1": "Hoiatus, kui fikseeritud hind enam ära ei tasu",
+    "f2": "Meeldetuletus 30 ja 7 päeva enne lepingu lõppu",
+    "f3": "Tänased ja homsed hinnad, vidinad",
+    "button": "Laadi Taks Google Playst",
+    "qr": "Skaneeri telefoniga, et avada Taks Google Plays.",
+    "ios": "Taks on praegu ainult Androidile."
+  },
+  "footer": {
+    "privacy": "Privaatsus",
+    "about": "Taks · tasuta, ilma kontota, tehtud Eestis",
+    "android": "Androidi rakendus"
+  },
+  "months": {
+    "one": "{n} kuu",
+    "other": "{n} kuud"
+  },
+  "privacy": {
+    "title": "Privaatsus · Taks",
+    "description": "Mida Taksi veebileht loendab ja mida see kunagi ei saada.",
+    "h1": "Privaatsus",
+    "p1": "Sinu tarbimisfail loetakse ainult sinu brauseris. Seda ei laadita kunagi üles ega salvestata brauseri mällu ning see kaob, kui lehe uuesti laadid või sulged.",
+    "p2": "Leht tagab selle oma sisuturbepoliitikaga (CSP): brauser ise blokeerib päringud kõikidele hostidele peale selle saidi ja allpool nimetatud loenduri.",
+    "p3": "Küpsiseid ei kasutata. Brauseri salvestis hoiab ainult valitud teemat ja keelt.",
+    "countedTitle": "Mida loendatakse",
+    "countedIntro": "Anonüümsed sündmuste loendurid lähevad GoatCounterisse. Need ei sisalda kunagi faili, kWh-e, eurosummasid ega valitud pakette.",
+    "events": [
+      ["Lehe vaatamine", "lehe aadress"],
+      ["Päris faili võrreldi", "andmete samm 60 või 15 min; periood 1–3, 4–6 või 7–12 kuud"],
+      ["Faili ei õnnestunud lugeda", "milline neljast veaklassist"],
+      ["Näidati näidisprofiili", "korter või maja"],
+      ["Praegune pakett määrati", "muud mitte midagi"],
+      ["Google Play nuppu vajutati", "lehe keel"],
+      ["QR-koodi näidati", "lehe keel"]
+    ],
+    "eventCol": "Sündmus",
+    "extraCol": "Mida veel salvestatakse",
+    "back": "Tagasi võrdluse juurde"
+  },
+  "notFound": {
+    "title": "Lehte ei leitud · Taks",
+    "h1": "Lehte ei leitud",
+    "back": "Võrdluse juurde"
+  }
+}

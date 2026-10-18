@@ -1,0 +1,89 @@
+---
+import QRCode from 'qrcode';
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../config';
+import { HOME_PATH, LANG_TAG, SITE_URL, playUrl } from '../config';
+import { fill, stringsFor } from '../i18n';
+import { ANNUAL_KWH_LABEL } from '../demo';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = stringsFor(locale);
+
+// QR with the same tagged Play link, rendered at build time (spec §3, §7) — zero runtime cost.
+// Colours come from tokens via classes, never from hex in the markup.
+const qr = (await QRCode.toString(playUrl(locale), { type: 'svg', margin: 0, errorCorrectionLevel: 'M' }))
+  .replace(/<\?xml[^>]*>/, '')
+  .replace(/fill="#ffffff"/i, 'class="qr-bg"')
+  .replace(/stroke="#000000"/i, 'class="qr-fg"')
+  .replace('<svg ', `<svg role="img" aria-label="${s.cta.qr.replace(/"/g, '&quot;')}" `);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Taks',
+  url: new URL(HOME_PATH[locale], SITE_URL).href,
+  description: s.meta.description,
+  inLanguage: LANG_TAG[locale],
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+};
+---
+<Base locale={locale} page="home" title={s.meta.title} description={s.meta.description} jsonLd={jsonLd}>
+  <section class="hero only-landing" id="landing" aria-labelledby="h1">
+    <h1 class="h1" id="h1">{s.landing.h1}</h1>
+    <p class="lead">{s.landing.lead}</p>
+
+    <div class="dropzone" id="dropzone">
+      <p class="privacy" id="privacy-line">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        <span>{s.landing.privacy}</span>
+      </p>
+      <button type="button" class="btn btn-primary" id="choose-file" aria-describedby="privacy-line file-hint">{s.landing.choose}</button>
+      <input type="file" id="file-input" accept=".csv,text/csv,text/plain,application/vnd.ms-excel" hidden />
+      <p class="hint caption" id="file-hint">{s.landing.drop} · {s.landing.limit}</p>
+    </div>
+
+    <div class="demo" id="demo">
+      <button type="button" class="btn btn-secondary btn-block" id="demo-toggle" aria-expanded="false" aria-controls="demo-choices">{s.landing.demo}</button>
+      <div class="demo-choices" id="demo-choices">
+        <button type="button" class="btn btn-secondary" data-demo="apartment">{fill(s.landing.demoApartment, { kwh: ANNUAL_KWH_LABEL[locale].apartment })}</button>
+        <button type="button" class="btn btn-secondary" data-demo="house">{fill(s.landing.demoHouse, { kwh: ANNUAL_KWH_LABEL[locale].house })}</button>
+        <p class="caption">{s.landing.demoHint}</p>
+      </div>
+    </div>
+    <noscript><p class="card noscript">{s.landing.noscript}</p></noscript>
+  </section>
+
+  <div id="app" data-locale={locale} aria-live="polite"></div>
+
+  <section class="card guide only-landing" aria-labelledby="guide-title">
+    <h2 class="h2" id="guide-title">{s.guide.title}</h2>
+    <ol>
+      {[s.guide.step1, s.guide.step2, s.guide.step3, s.guide.step4].map((step, i) => (
+        <li>
+          <span>{step}</span>
+          {/* Screenshots per language are supplied by Alexander (spec §4.3); placeholder until then. */}
+          <div class="shot" data-placeholder="screenshot">{fill(s.guide.screenshot, { n: i + 1 })}</div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-title">
+    <h2 class="h2" id="faq-title">{s.faq.title}</h2>
+    {s.faq.items.map((item) => (
+      <details>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <template id="qr-template" set:html={qr}></template>
+  <script>
+    import '../app/main';
+  </script>
+</Base>
