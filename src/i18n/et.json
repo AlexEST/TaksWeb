@@ -212,20 +212,21 @@
     "h1": "Privaatsus",
     "p1": "Sinu tarbimisfail loetakse ainult sinu brauseris. Seda ei laadita kunagi üles ega salvestata brauseri mällu ning see kaob, kui lehe uuesti laadid või sulged.",
     "p2": "Leht tagab selle oma sisuturbepoliitikaga (CSP): brauser ise blokeerib päringud kõikidele hostidele peale selle saidi ja allpool nimetatud loenduri.",
-    "p3": "Küpsiseid ei kasutata. Brauseri salvestis hoiab ainult valitud teemat ja keelt.",
+    "p3": "Küpsiseid ei kasutata. Brauseri salvestis hoiab ainult valitud teemat ja keelt ning ainult selle külastuse ajaks seda, millist tüüpi allikast tulid (vaata allpool).",
     "countedTitle": "Mida loendatakse",
     "countedIntro": "Anonüümsed sündmuste loendurid lähevad GoatCounterisse. Need ei sisalda kunagi faili, kWh-e, eurosummasid ega valitud pakette.",
     "events": [
       ["Lehe vaatamine", "lehe aadress"],
-      ["Päris faili võrreldi", "andmete samm 60 või 15 min; periood 1–3, 4–6 või 7–12 kuud"],
+      ["Päris faili võrreldi", "andmete samm 60 või 15 min; periood 1–3, 4–6 või 7–12 kuud; liikluse allikas"],
       ["Faili ei õnnestunud lugeda", "milline neljast veaklassist"],
       ["Näidati näidisprofiili", "korter või maja"],
       ["Praegune pakett määrati", "muud mitte midagi"],
-      ["Google Play nuppu vajutati", "lehe keel"],
+      ["Google Play nuppu vajutati", "lehe keel; liikluse allikas"],
       ["QR-koodi näidati", "lehe keel"]
     ],
     "eventCol": "Sündmus",
     "extraCol": "Mida veel salvestatakse",
+    "sourceNote": "Liikluse allikas on üks sõna: otsingumootor, sotsiaalvõrgustik, otsekülastus, muu sait või meie postitatud lingi kampaaniamärgis. Aadressi, kust tulid, ei salvestata kunagi.",
     "back": "Tagasi võrdluse juurde"
   },
   "notFound": {

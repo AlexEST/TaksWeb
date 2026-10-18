@@ -212,20 +212,21 @@
     "h1": "Privacy",
     "p1": "Your consumption file is read only in your browser. It is never uploaded, never stored in browser storage and disappears from memory when you reload or close the page.",
     "p2": "The page enforces this with its Content Security Policy: the browser itself blocks requests to any host other than this site and the analytics counter below.",
-    "p3": "No cookies are used. Browser storage keeps only your chosen theme and language.",
+    "p3": "No cookies are used. Browser storage keeps only your chosen theme and language, and, for this visit only, the kind of source you came from (see below).",
     "countedTitle": "What is counted",
     "countedIntro": "Anonymous event counts go to GoatCounter. They never contain the file, kWh, euro amounts or which packages you chose.",
     "events": [
       ["Page view", "the page address"],
-      ["A real file was compared", "data interval 60 or 15 min; period 1–3, 4–6 or 7–12 months"],
+      ["A real file was compared", "data interval 60 or 15 min; period 1–3, 4–6 or 7–12 months; traffic source"],
       ["A file could not be read", "which of the four error kinds"],
       ["An example profile was shown", "apartment or house"],
       ["A current package was set", "nothing else"],
-      ["The Google Play button was tapped", "the page language"],
+      ["The Google Play button was tapped", "the page language; traffic source"],
       ["The QR code was shown", "the page language"]
     ],
     "eventCol": "Event",
     "extraCol": "What else is recorded",
+    "sourceNote": "Traffic source is one word: search engine, social network, direct visit, another site, or the campaign tag of a link we posted. The address you came from is never recorded.",
     "back": "Back to the comparison"
   },
   "notFound": {

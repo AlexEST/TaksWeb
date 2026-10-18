@@ -1,4 +1,5 @@
 import { trackPageview } from './analytics';
+import { trafficSource } from './traffic';
 import type { ThemeChoice } from './storage';
 import { getLanguage, getTheme, setLanguage, setTheme } from './storage';
 
@@ -62,6 +63,8 @@ function initLanguageSuggestion(): void {
   });
 }
 
+// The visit's traffic source is fixed on its first page load (spec §14.1), before any navigation.
+trafficSource();
 initTheme();
 initLanguageSuggestion();
 trackPageview();

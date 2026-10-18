@@ -171,6 +171,7 @@ One page per language with three states and no routing between them: landing →
 
 - Consumption and results live in memory only; reload clears them.
 - `localStorage` holds theme and language only, every access wrapped in try/catch.
+- `sessionStorage` holds only the traffic-source class of the visit (§14.1), also inside try/catch.
 
 ## 7. Android handoff
 
@@ -207,11 +208,11 @@ The privacy promise is enforced by the page's Content Security Policy, not only 
 
 | Event | Fired when | Extra in the path |
 | --- | --- | --- |
-| `csv_ok` | A real CSV parsed and results shown | interval 60 / 15; months 1–3 / 4–6 / 7–12 |
+| `csv_ok` | A real CSV parsed and results shown | interval 60 / 15; months 1–3 / 4–6 / 7–12; traffic source (§14.1) |
 | `csv_fail` | Parsing failed | error class from §6.2 |
 | `demo_run` | Demo profile results shown | profile: apartment / house |
 | `current_set` | Visitor set a current package | — |
-| `play_click` | Play button clicked | locale |
+| `play_click` | Play button clicked | locale; traffic source (§14.1) |
 | `qr_shown` | QR code rendered on desktop | locale |
 
 `csv_ok` is the counter for the kill criteria (§14). `demo_run` is reported separately and never added to it.
@@ -241,7 +242,7 @@ The site uses Paber v1.0 unchanged; only the implementation layer differs from C
 9. **All user-facing text comes from locale files;** ET, RU and EN complete at launch.
 10. **Golden parity with Android to the cent;** CI fails the deploy otherwise.
 11. **An unknown catalogue `type` never breaks the page;** it is listed as not compared.
-12. **No cookies;** `localStorage` only for theme and language.
+12. **No cookies;** `localStorage` only for theme and language, `sessionStorage` only for the traffic-source class (§14.1).
 
 ## 12. Testing
 
@@ -279,6 +280,23 @@ The decision is taken on 2026-12-10, six weeks after the planned launch on 2026-
 - **Counts:** `csv_ok` from GoatCounter (demo runs excluded); installs from Play Console acquisition reports filtered by `utm_source`.
 - **Promotion is part of the test,** so a null result means "no demand", not "nobody heard". Minimum in the first two weeks after launch: one post in an Estonian-language and one in a Russian-language Facebook group about electricity or Ida-Virumaa, one on r/Eesti, each with a real worked example ("my last 12 months: package X would have cost Y € less").
 - **Season:** the window covers the autumn contract-switching period and the start of heating season, when fixed-price questions peak.
+
+### 14.1 Spring checkpoint — organic search
+
+The 2026-12-10 decision measures demand from promotion only; a new domain gets almost no Google traffic in six weeks. Search is judged separately on 2027-05-15, after the spring contract-switching season, and decides whether `taksapp.ee` is renewed (it expires 2027-10-18).
+
+- **Window:** 2027-04-01 to 2027-05-15.
+- **Primary metric:** `csv_ok` events whose traffic source is `organic`. Threshold: at least 50 in the window.
+- **Diagnostic only:** Google Search Console clicks and impressions from Estonia for the §8 target queries, ET and RU separately.
+- **Decision:** threshold met → renew the domain and decide on further work. Not met → let the domain lapse and archive `taks-web`.
+- **Running cost until then:** none beyond the domain; the site rebuilds itself daily and needs no maintenance unless CI turns red.
+
+**Implementation requirement (needed now, at M2):** every `csv_ok` and `play_click` event carries the visitor's traffic source as a path segment, e.g. `csv_ok/src-organic`.
+
+1. Classify once, on the first page load of the visit, from `document.referrer`: a Google, Bing, DuckDuckGo or Yandex host → `organic`; Facebook, Reddit or another social host → `social`; empty → `direct`; anything else → `referral`. A `utm_source` in the landing URL overrides the referrer class (`utm-<value>`).
+2. Keep the class in memory for the visit (also in `sessionStorage`, inside try/catch, so it survives a locale switch).
+3. Never record the full referrer URL or any query string other than `utm_source`.
+4. Promotion posts in §14 use tagged links (`?utm_source=fb-et`, `fb-ru`, `reddit`) so social traffic is separable from search.
 
 ## 15. Open questions
 

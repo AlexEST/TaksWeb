@@ -43,6 +43,9 @@ Specification v0.1.md`.
 - **Preact instead of React** (spec §3 allows compat) — main bundle 13 kB gzip.
 - **GoatCounter**: no third-party script; our bundle calls the documented `/count` endpoint.
   Off until `PUBLIC_GOATCOUNTER_CODE` is set (repo variable `GOATCOUNTER_CODE` in CI).
+- **Traffic source (§14.1)**: classified once per visit from `document.referrer` / `utm_source`
+  (`src/app/traffic.ts`), kept in `sessionStorage`, appended to `csv_ok` and `play_click` as
+  `src-<class>`. Promotion links: `?utm_source=fb-et`, `fb-ru`, `reddit`.
 - **Colours**: Paber tokens with the three WCAG fixes already made in the Android app; checked by
   `tests/site/site.test.ts`.
 

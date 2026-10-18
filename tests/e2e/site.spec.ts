@@ -148,3 +148,23 @@ test('landing at 360 px has no horizontal scroll', async ({ page }) => {
   await page.goto('/ru/');
   await noHorizontalScroll(page);
 });
+
+test('traffic source survives a locale switch and is attached to play_click (spec §14.1)', async ({ page, context }) => {
+  const counted: string[] = [];
+  await context.route(/goatcounter\.com/, (route) => {
+    counted.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/?utm_source=fb-et&fbclid=secret');
+  await page.locator('a[data-lang-link="ru"]').click();
+  await expect(page).toHaveURL(/\/ru\/$/);
+  expect(await page.evaluate(() => sessionStorage.getItem('taks.src'))).toBe('utm-fb-et');
+  if (!GOATCOUNTER) return; // analytics is off in this build: the classification is all there is to see
+  await page.getByRole('button', { name: 'Попробовать на примере' }).click();
+  await page.getByRole('button', { name: /Квартира/ }).click();
+  await expect(page.locator('.cta')).toBeVisible();
+  await page.locator('.cta a.btn-primary').click({ noWaitAfter: true });
+  await expect.poll(() => counted.map((u) => new URL(u).searchParams.get('p'))).toContain('play_click/ru/src-utm-fb-et');
+  expect(counted.join(' ')).not.toContain('secret');
+  expect(counted.join(' ')).not.toContain('fbclid');
+});

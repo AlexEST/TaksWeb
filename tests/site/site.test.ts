@@ -5,6 +5,7 @@ import en from '../../src/i18n/en.json';
 import et from '../../src/i18n/et.json';
 import ru from '../../src/i18n/ru.json';
 import { eventPath } from '../../src/app/analytics';
+import { classifyTraffic, sanitiseUtm } from '../../src/app/traffic';
 import { formatDeltaEuros, formatEuros } from '../../src/app/format';
 import { playUrl } from '../../src/config';
 import type { PriceMonthFile } from '../../src/engine/prices';
@@ -55,11 +56,35 @@ describe('locales (spec §8, §11.9)', () => {
 
 describe('analytics events carry no personal data (spec §9)', () => {
   it('paths contain only fixed buckets', () => {
-    expect(eventPath({ name: 'csv_ok', interval: 15, months: '7-12' })).toBe('csv_ok/interval-15/months-7-12');
-    expect(eventPath({ name: 'csv_fail', errorClass: 'unknown_header' })).toBe('csv_fail/unknown_header');
-    expect(eventPath({ name: 'demo_run', profile: 'house' })).toBe('demo_run/house');
-    expect(eventPath({ name: 'current_set' })).toBe('current_set');
-    expect(eventPath({ name: 'play_click', locale: 'ru' })).toBe('play_click/ru');
+    expect(eventPath({ name: 'csv_ok', interval: 15, months: '7-12' }, 'organic')).toBe('csv_ok/interval-15/months-7-12/src-organic');
+    expect(eventPath({ name: 'csv_fail', errorClass: 'unknown_header' }, 'organic')).toBe('csv_fail/unknown_header');
+    expect(eventPath({ name: 'demo_run', profile: 'house' }, 'direct')).toBe('demo_run/house');
+    expect(eventPath({ name: 'current_set' }, 'direct')).toBe('current_set');
+    expect(eventPath({ name: 'play_click', locale: 'ru' }, 'utm-fb-ru')).toBe('play_click/ru/src-utm-fb-ru');
+  });
+});
+
+describe('traffic source (spec §14.1)', () => {
+  const own = 'taksapp.ee';
+  it('search engines are organic', () => {
+    for (const r of ['https://www.google.ee/', 'https://www.google.com/search?q=x', 'https://www.bing.com/', 'https://duckduckgo.com/', 'https://yandex.ru/search/?text=x']) {
+      expect(classifyTraffic(r, '', own), r).toBe('organic');
+    }
+  });
+  it('social hosts are social, empty is direct, the rest referral', () => {
+    expect(classifyTraffic('https://l.facebook.com/l.php?u=x', '', own)).toBe('social');
+    expect(classifyTraffic('https://www.reddit.com/r/Eesti/', '', own)).toBe('social');
+    expect(classifyTraffic('', '', own)).toBe('direct');
+    expect(classifyTraffic('https://elektrihind.ee/', '', own)).toBe('referral');
+    expect(classifyTraffic('https://taksapp.ee/ru/', '', own)).toBe('direct');
+    expect(classifyTraffic('https://notgoogle.com/', '', own)).toBe('referral');
+  });
+  it('utm_source overrides the referrer, sanitised; other parameters are ignored', () => {
+    expect(classifyTraffic('https://www.google.com/', '?utm_source=fb-et&gclid=123', own)).toBe('utm-fb-et');
+    expect(classifyTraffic('', '?utm_source=Reddit', own)).toBe('utm-reddit');
+    expect(sanitiseUtm('a b/c?d=<x>')).toBe('a-b-c-d-x');
+    expect(sanitiseUtm('x'.repeat(80))).toHaveLength(32);
+    expect(classifyTraffic('', '?utm_source=%20', own)).toBe('direct');
   });
 });
 
