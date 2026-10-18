@@ -23,6 +23,7 @@
 - В спеку добавлен §14.1 (весенняя проверка органического поиска); у `csv_ok` и `play_click` появился сегмент `src-<источник>`.
 - Репозиторий `AlexEST/TaksWeb`, деплой через GitHub Actions на Pages. DNS в Zone: 4 A, 4 AAAA, `www` → `alexest.github.io`. Сайт работает на https://taksapp.ee.
 - Подключён GoatCounter (`taksapp.goatcounter.com`, переменная репозитория `GOATCOUNTER_CODE`).
+- Заведены `journal.md` и `CLAUDE.md`: в начале каждой сессии Claude читает журнал и напоминает о близких датах проверок.
 - CI: Lighthouse упал из-за шума одиночного прогона (0,73 на главной) — теперь 3 прогона на страницу, запросы к GoatCounter внутри Lighthouse блокируются.
 
 ## Открытые вопросы
