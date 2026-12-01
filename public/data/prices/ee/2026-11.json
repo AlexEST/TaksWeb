@@ -3,7 +3,7 @@
   "area": "ee",
   "unit": "EUR/MWh",
   "vat": "excluded",
-  "closed": false,
+  "closed": true,
   "intervals": [
     [1793484000, 15, "152.0900"],
     [1793484900, 15, "127.5900"],
