@@ -307,8 +307,8 @@ Resolve each from code, docs or Alexander's answer — never by guessing.
 3. Day/night window: use the constant Android verified (Android §14.3) and share it.
 4. Monthly fee for partial months and the rounding rule: read from the Kotlin code.
 5. Resolved 2026-10-18: domain `taksapp.ee`, registered to Alexander as a private person; taks.ee is taken.
-6. Demo profiles: Alexander's own anonymised export or a synthetic profile from the golden-data generator; annual totals for the apartment and the house.
-7. Viru Vaba "Korter" and "Maja" look like eligibility variants (apartment vs house). Add an `eligibility` field to the catalogue, or show them as published?
+6. Resolved 2026-12-25: demo profiles stay synthetic and are labelled as such; annual totals about 2 000 kWh (apartment) and 14 000 kWh (house with electric heating).
+7. Resolved 2026-12-25: Viru Vaba "Korter" and "Maja" are shown as published, both to every visitor; no `eligibility` field in the catalogue.
 8. Elering price API: response shape at 15-minute resolution (Android §14.2) and any usage terms for one daily CI request.
 9. Does elektrihind.ee or any other site already accept a consumption file? Changes landing copy, not scope.
 10. Play package name of the Android app, for the CTA link.

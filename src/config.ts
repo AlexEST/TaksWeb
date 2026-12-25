@@ -15,11 +15,8 @@ export const PLAY_PACKAGE = 'io.github.alexest.taks';
 export const GOATCOUNTER_CODE: string = (import.meta.env?.PUBLIC_GOATCOUNTER_CODE ?? '').trim();
 export const GOATCOUNTER_ORIGIN = GOATCOUNTER_CODE ? `https://${GOATCOUNTER_CODE}.goatcounter.com` : '';
 
-/**
- * Where the "send the header line" invitation points (spec §6.2). PLACEHOLDER: replace with the
- * address Alexander wants to receive these at.
- */
-export const CONTACT_EMAIL = 'info@taksapp.ee';
+/** Where the "send the header line" invitation points (spec §6.2). The domain itself has no mail. */
+export const CONTACT_EMAIL = 'taksapp@pm.me';
 
 export type Locale = 'et' | 'ru' | 'en';
 export const LOCALES: readonly Locale[] = ['et', 'ru', 'en'];

@@ -1,6 +1,6 @@
 /**
- * Demo profile labels. Must follow ANNUAL_KWH in scripts/build-demo.ts — the totals are
- * placeholders until Alexander decides them (spec §15.6).
+ * Demo profile labels. Must follow ANNUAL_KWH in scripts/build-demo.ts (totals decided in
+ * spec §15.6).
  */
 export const DEMO_PROFILES = ['apartment', 'house'] as const;
 export type DemoProfile = (typeof DEMO_PROFILES)[number];
