@@ -12,6 +12,11 @@ body {
   font-size: 15px;
   line-height: 22px;
   -webkit-font-smoothing: antialiased;
+  /* Column that fills the screen: on a short page the footer stays at the bottom edge, not mid-screen. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 .num, .mono {
@@ -27,7 +32,8 @@ a:hover { color: var(--accent); }
 /* Headings receive focus programmatically when a state changes; no ring for that. */
 [tabindex="-1"]:focus { outline: none; }
 
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+/* Horizontal properties only: a vertical reset here would outrank the element rules (main, header, footer). */
+.wrap { width: 100%; max-width: 720px; margin-inline: auto; padding-inline: 20px; }
 
 .skip { position: absolute; left: -9999px; top: 8px; }
 .skip:focus { left: 20px; background: var(--surface); padding: 8px 12px; border-radius: 12px; z-index: 10; }
@@ -48,11 +54,11 @@ a:hover { color: var(--accent); }
 
 /* Header */
 .site-header { padding-top: 16px; padding-bottom: 8px; }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.wordmark { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 48px; }
+/* Wordmark left, switches right. When the row is too narrow the theme switch wraps under the language switch. */
+.site-header .wrap { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.wordmark { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 48px; margin-right: auto; }
 .wordmark svg { width: 20px; height: 20px; fill: var(--accent); }
 .wordmark span { font-size: 24px; line-height: 30px; font-weight: 700; }
-.header-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .js-pending { visibility: hidden; }
 .segmented { display: inline-flex; background: var(--surface-dim); border-radius: 999px; padding: 3px; gap: 2px; }
@@ -71,7 +77,7 @@ a:hover { color: var(--accent); }
 .lang-suggest[hidden] { display: none; }
 .link-button { font: inherit; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: 8px; min-height: 40px; }
 
-main { padding-bottom: 48px; }
+main { flex: 1 0 auto; padding-bottom: 48px; }
 section { margin-top: 12px; }
 
 /* Cards and buttons (Paber §4–5) */
@@ -115,16 +121,11 @@ section { margin-top: 12px; }
 .demo.is-open .demo-choices { display: grid; }
 .noscript { margin-top: 12px; }
 
-.guide ol { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: step; display: grid; gap: 16px; }
-.guide li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 4px 12px; align-items: start; }
+.guide ol { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: step; display: grid; gap: 12px; }
+.guide li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: baseline; }
 .guide li::before {
   content: counter(step); font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 32px; height: 32px; border-radius: 999px;
   background: var(--surface-dim); display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
-}
-.guide .shot {
-  grid-column: 2; margin-top: 8px; min-height: 72px; max-width: 360px; border-radius: 12px; border: 1.5px dashed var(--outline);
-  display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; color: var(--text-muted);
-  font-size: 13px; line-height: 18px; background: var(--background);
 }
 
 details { border-top: 1px solid var(--bar-muted); }

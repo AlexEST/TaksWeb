@@ -62,12 +62,8 @@ const jsonLd = {
   <section class="card guide only-landing" aria-labelledby="guide-title">
     <h2 class="h2" id="guide-title">{s.guide.title}</h2>
     <ol>
-      {[s.guide.step1, s.guide.step2, s.guide.step3, s.guide.step4].map((step, i) => (
-        <li>
-          <span>{step}</span>
-          {/* Screenshots per language are supplied by Alexander (spec §4.3); placeholder until then. */}
-          <div class="shot" data-placeholder="screenshot">{fill(s.guide.screenshot, { n: i + 1 })}</div>
-        </li>
+      {[s.guide.step1, s.guide.step2, s.guide.step3, s.guide.step4].map((step) => (
+        <li><span>{step}</span></li>
       ))}
     </ol>
   </section>

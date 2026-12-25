@@ -28,7 +28,8 @@ function watchRequests(page: Page): string[] {
 /** A 12-month, 15-minute e-elering style CSV with a Russian header, built from the demo profile. */
 function quarterHourCsv(): Buffer {
   const src = readFileSync(join(HERE, '..', '..', 'public', 'data', 'demo', 'apartment.csv'), 'utf-8');
-  const lines = src.replace(/^﻿/, '').split(/\r\n/).filter(Boolean).slice(1);
+  // The generator writes CRLF, but a git checkout normalises the file to LF (.gitattributes).
+  const lines = src.replace(/^﻿/, '').split(/\r?\n/).filter(Boolean).slice(1);
   const out = ['Начало,Конец,Потребление (кВт·ч),Производство (кВт·ч)'];
   for (const line of lines) {
     const [stamp, value] = line.split(';');
@@ -146,6 +147,40 @@ test('CSP is present, blocks foreign hosts, and the page has no inline script', 
 test('landing at 360 px has no horizontal scroll', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/ru/');
+  await noHorizontalScroll(page);
+});
+
+const MIN_GAP_ABOVE_FOOTER_PX = 40;
+
+for (const width of [360, 768, 1440]) {
+  test(`the last card keeps its distance from the footer at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/ru/');
+    const gap = await page.evaluate(() => {
+      const visible = [...document.querySelectorAll<HTMLElement>('main > section')].filter((s) => s.offsetParent !== null);
+      const lastBottom = visible[visible.length - 1].getBoundingClientRect().bottom;
+      return document.querySelector('.site-footer')!.getBoundingClientRect().top - lastBottom;
+    });
+    expect(gap).toBeGreaterThanOrEqual(MIN_GAP_ABOVE_FOOTER_PX);
+  });
+}
+
+test('on a page shorter than the screen the footer sits at the bottom edge', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1600 });
+  await page.goto('/ru/privacy/');
+  const distanceToBottom = await page.evaluate(() =>
+    window.innerHeight - document.querySelector('.site-footer')!.getBoundingClientRect().bottom);
+  expect(Math.abs(distanceToBottom)).toBeLessThanOrEqual(1);
+  await noHorizontalScroll(page);
+});
+
+test('phone header keeps the wordmark and the language switch on one row', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/ru/');
+  const wordmark = (await page.locator('.wordmark').boundingBox())!;
+  const languages = (await page.locator('.site-header nav').boundingBox())!;
+  expect(languages.y).toBeLessThan(wordmark.y + wordmark.height);
+  expect(languages.x).toBeGreaterThan(wordmark.x + wordmark.width);
   await noHorizontalScroll(page);
 });
 

@@ -39,8 +39,7 @@
     "step1": "Log in to e.elering.ee.",
     "step2": "Open the section «Energia mõõteandmed».",
     "step3": "Choose up to the last 12 months and the hourly step «Tund».",
-    "step4": "Download the data as a CSV file and choose it above.",
-    "screenshot": "Screenshot of step {n} will be added here"
+    "step4": "Download the data as a CSV file and choose it above."
   },
   "faq": {
     "title": "Questions",

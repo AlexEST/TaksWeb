@@ -51,11 +51,10 @@ Specification v0.1.md`.
 
 ## Still needed from Alexander
 
-1. Import-guide screenshots per language (placeholders in the "How to get the file" block).
-2. Demo profiles: real anonymised export or keep the synthetic ones; annual totals
+1. Demo profiles: real anonymised export or keep the synthetic ones; annual totals
    (placeholders 2 000 / 14 000 kWh in `scripts/build-demo.ts` and `src/demo.ts`).
-3. Contact address for the "send the header line" link (`CONTACT_EMAIL` in `src/config.ts`).
-4. GoatCounter site code; GitHub repo `taks-web`, Pages source "GitHub Actions", custom domain
+2. Contact address for the "send the header line" link (`CONTACT_EMAIL` in `src/config.ts`).
+3. GoatCounter site code; GitHub repo `taks-web`, Pages source "GitHub Actions", custom domain
    `taksapp.ee` (DNS), Search Console verification and sitemap submission.
-5. Viru Vaba "Korter"/"Maja" eligibility (§15.7) — shown as published for now.
-6. Manual acceptance against your own invoices (§12).
+4. Viru Vaba "Korter"/"Maja" eligibility (§15.7) — shown as published for now.
+5. Manual acceptance against your own invoices (§12).

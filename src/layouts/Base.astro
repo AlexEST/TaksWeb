@@ -87,18 +87,16 @@ const isProd = import.meta.env.PROD;
           <Bolt label={s.common.logo} />
           <span>Taks</span>
         </a>
-        <div class="header-tools">
-          <nav class="segmented" aria-label={s.common.language}>
-            {LOCALES.map((l) => (
-              <a href={pathFor(l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} data-lang-link={l}
-                title={stringsFor(l).common.langName}>{l.toUpperCase()}</a>
-            ))}
-          </nav>
-          <div class="segmented js-pending" role="group" aria-label={s.common.theme} id="theme-toggle">
-            <button type="button" data-theme-choice="system" aria-pressed="false">{s.common.themeSystem}</button>
-            <button type="button" data-theme-choice="light" aria-pressed="false">{s.common.themeLight}</button>
-            <button type="button" data-theme-choice="dark" aria-pressed="false">{s.common.themeDark}</button>
-          </div>
+        <nav class="segmented" aria-label={s.common.language}>
+          {LOCALES.map((l) => (
+            <a href={pathFor(l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} data-lang-link={l}
+              title={stringsFor(l).common.langName}>{l.toUpperCase()}</a>
+          ))}
+        </nav>
+        <div class="segmented js-pending" role="group" aria-label={s.common.theme} id="theme-toggle">
+          <button type="button" data-theme-choice="system" aria-pressed="false">{s.common.themeSystem}</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">{s.common.themeLight}</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">{s.common.themeDark}</button>
         </div>
       </div>
     </header>

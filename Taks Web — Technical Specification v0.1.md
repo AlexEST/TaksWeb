@@ -91,7 +91,7 @@ All three inputs are static at runtime: the catalogue and the price archive come
 - Port the Android parser rules unchanged: `;` and `,` delimiters, decimal comma, ET/RU/EN headers, 60- and 15-minute rows, production column ignored, gaps recorded and never interpolated, Europe/Tallinn local time → UTC with both DST cases.
 - Period used: the last 12 full calendar months present in the file; the partial current month is excluded and the page says so.
 - Files over 20 MB are rejected with a message.
-- Import guide on the landing page: 4 steps with screenshots per language. Screenshots are an asset Alexander supplies; Claude Code leaves placeholders and does not invent menu labels.
+- Import guide on the landing page: 4 text steps per language, without screenshots (decided 2026-12-25: the steps already name the portal's own labels, and screenshots go stale when the portal changes). Claude Code does not invent menu labels.
 
 ### 4.4 Demo profiles
 
@@ -148,7 +148,7 @@ One page per language with three states and no routing between them: landing →
 - H1 states the question: which package would have been cheapest for *your* consumption.
 - One-line privacy promise next to the file control: the file is read on this device and never sent anywhere.
 - Drop zone with a "Choose file" button (the one primary button on this state) and a secondary "Try an example profile".
-- Collapsible "How to get the file" guide: 4 steps with screenshots (§4.3).
+- Collapsible "How to get the file" guide: 4 text steps (§4.3).
 - Static FAQ, which also carries the search content: what is compared, why network fees are excluded, how often prices update, who built it and why it is free.
 
 ### 6.2 Import check

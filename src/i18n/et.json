@@ -39,8 +39,7 @@
     "step1": "Logi sisse e.elering.ee-sse.",
     "step2": "Ava jaotis «Energia mõõteandmed».",
     "step3": "Vali kuni viimased 12 kuud ja ajasammuks «Tund».",
-    "step4": "Laadi andmed alla CSV-failina ja vali see ülal.",
-    "screenshot": "Siia tuleb sammu {n} ekraanipilt"
+    "step4": "Laadi andmed alla CSV-failina ja vali see ülal."
   },
   "faq": {
     "title": "Küsimused",
